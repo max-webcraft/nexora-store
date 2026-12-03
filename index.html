@@ -178,6 +178,7 @@
   <p style="margin-top:8px">Демонстраційний магазин. Реальні замовлення не приймаються.</p>
 </footer>
 
+<
 <script>
 const items = [
   {name:"Premium Headphones",price:3499,cat:"audio",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
@@ -190,9 +191,14 @@ const items = [
 
 let cart = [];
 
+function money(n) {
+  return n.toLocaleString("uk-UA") + " ₴";
+}
+
 function render() {
   const query = document.getElementById("search").value.toLowerCase();
   const cat = document.getElementById("category").value;
+
   const filtered = items.filter(p =>
     p.name.toLowerCase().includes(query) &&
     (cat === "all" || p.cat === cat)
@@ -205,7 +211,7 @@ function render() {
         <div class="info">
           <h3>${p.name}</h3>
           <p>Оригінальний дизайн. Сучасні технології.</p>
-          <div class="price">${p.price.toLocaleString("uk-UA")} ₴</div>
+          <div class="price">${money(p.price)}</div>
           <button class="add" onclick="addCart('${p.name}')">
             Додати до кошика
           </button>
@@ -215,20 +221,89 @@ function render() {
 }
 
 function addCart(name) {
-  cart.push(name);
-  document.getElementById("count").textContent = cart.length;
+  const found = cart.find(p => p.name === name);
+  if (found) found.qty++;
+  else cart.push({...items.find(p => p.name === name), qty:1});
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((sum,p) => sum + p.qty, 0);
+  document.getElementById("count").textContent = count;
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length ? cart.map((p,i) => `
+      <div style="display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #29364c;">
+        <div>
+          <b>${p.name}</b>
+          <p style="color:#64a0ff;margin-top:6px;">${money(p.price)}</p>
+          <button onclick="changeQty(${i},-1)">−</button>
+          <b style="padding:0 10px;">${p.qty}</b>
+          <button onclick="changeQty(${i},1)">+</button>
+        </div>
+        <button onclick="removeItem(${i})" style="background:none;color:#ff7777;border:0;">Видалити</button>
+      </div>
+    `).join("") : "<p>Кошик порожній</p>";
+
+  const total = cart.reduce((sum,p) => sum + p.price*p.qty, 0);
+  document.getElementById("cartTotal").textContent = "Разом: " + money(total);
+}
+
+function changeQty(i,delta) {
+  cart[i].qty += delta;
+  if (cart[i].qty <= 0) cart.splice(i,1);
+  updateCart();
+}
+
+function removeItem(i) {
+  cart.splice(i,1);
+  updateCart();
 }
 
 function showCart() {
+  updateCart();
+  document.getElementById("cartModal").style.display = "block";
+}
+
+function closeCart() {
+  document.getElementById("cartModal").style.display = "none";
+}
+
+function showCheckout() {
   if (!cart.length) {
-    alert("Ваш кошик поки порожній.");
+    alert("Спочатку додай товар у кошик.");
     return;
   }
-  const total = cart.reduce((sum, name) =>
-    sum + items.find(p => p.name === name).price, 0);
-  alert("Ваш кошик:\n" + cart.join("\n") +
-    "\n\nРазом: " + total.toLocaleString("uk-UA") + " ₴");
+  closeCart();
+  document.getElementById("checkoutModal").style.display = "block";
 }
+
+function closeCheckout() {
+  document.getElementById("checkoutModal").style.display = "none";
+}
+
+function placeOrder(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customerName").value;
+  const total = cart.reduce((sum,p) => sum + p.price*p.qty, 0);
+  const payment = document.getElementById("payment").value;
+
+  document.getElementById("orderMessage").textContent =
+    "Дякуємо, " + name + "! Сума: " + money(total) +
+    ". Спосіб оплати: " + payment +
+    ". Це демонстраційне замовлення.";
+
+  cart = [];
+  updateCart();
+  closeCheckout();
+  document.getElementById("successModal").style.display = "block";
+}
+
+render();
+updateCart();
+</script>
+
 
 render();
   
