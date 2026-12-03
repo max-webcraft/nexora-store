@@ -343,7 +343,18 @@ render();
     <button class="primary" onclick="location.reload()">Повернутися до магазину</button>
   </div>
 </div>
-
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <button onclick="closeProduct()" class="close-btn">✕</button>
+    <img id="detailImage" src="" alt="Товар">
+    <h2 id="detailName"></h2>
+    <p id="detailPrice"></p>
+    <p id="detailDescription"></p>
+    <button id="detailAddButton" class="buy-btn">
+      Додати в кошик
+    </button>
+  </div>
+</div>
 </script>
 </body>
 </html>
