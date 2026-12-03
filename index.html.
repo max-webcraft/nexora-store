@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA — магазин сучасної електроніки">
+  <title>NEXORA — Technology Without Limits</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #080b12;
+      color: #f4f6fc;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid #202737;
+      position: sticky;
+      top: 0;
+      background: #080b12ed;
+      z-index: 5;
+    }
+    .logo { font-size: 25px; font-weight: 900; letter-spacing: 3px; }
+    .logo span { color: #478cff; }
+    nav { display: flex; gap: 25px; }
+    nav a { color: #aeb9cb; text-decoration: none; }
+    nav a:hover { color: #478cff; }
+    .cart {
+      background: #17243b;
+      border: 1px solid #315b9c;
+      color: white;
+      padding: 11px 17px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .hero {
+      padding: 85px 8%;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      background: radial-gradient(ellipse at 80% 50%, #15376c 0%, #080b12 65%);
+    }
+    .hero-content { max-width: 650px; }
+    .tag { color: #5598ff; letter-spacing: 3px; font-size: 12px; }
+    h1 { font-size: clamp(42px, 7vw, 76px); margin: 20px 0; line-height: 1.05; }
+    h1 span { color: #5598ff; }
+    .hero p { color: #aab5c8; line-height: 1.7; max-width: 470px; }
+    .primary {
+      display: inline-block;
+      background: #397ff0;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 9px;
+      text-decoration: none;
+      margin-top: 27px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .primary:hover { background: #2465d0; }
+    .section { padding: 65px 7%; }
+    .section-title { font-size: 30px; margin-bottom: 12px; }
+    .subtitle { color: #8995a9; margin-bottom: 30px; }
+    .tools {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+    input, select {
+      background: #111827;
+      border: 1px solid #29364c;
+      color: white;
+      padding: 13px;
+      border-radius: 9px;
+      min-width: 180px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .product {
+      background: #111722;
+      border: 1px solid #202d40;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: .25s;
+    }
+    .product:hover { transform: translateY(-5px); border-color: #478cff; }
+    .product img { width: 100%; height: 210px; object-fit: cover; }
+    .info { padding: 18px; }
+    .info p { color: #98a5b9; margin: 10px 0; font-size: 14px; }
+    .price { font-size: 21px; font-weight: bold; color: #64a0ff; }
+    .add {
+      width: 100%;
+      margin-top: 15px;
+      background: #1e4f9c;
+      border: 0;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .add:hover { background: #397ff0; }
+    footer {
+      border-top: 1px solid #202737;
+      padding: 35px 7%;
+      color: #8995a9;
+      text-align: center;
+    }
+    @media(max-width:600px) {
+      header { padding: 0 4%; }
+      nav { display: none; }
+      .hero { padding: 65px 6%; }
+      .section { padding: 45px 5%; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .product img { height: 135px; }
+      .info { padding: 12px; }
+      .info h3 { font-size: 15px; }
+      .price { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NEX<span>ORA</span></div>
+  <nav>
+    <a href="#home">Головна</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#about">Про нас</a>
+  </nav>
+  <button class="cart" onclick="showCart()">
+    Кошик (<span id="count">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">NEXT GENERATION TECHNOLOGY</div>
+    <h1>Technology.<br><span>Without limits.</span></h1>
+    <p>Відкрий світ сучасних технологій. Інноваційні гаджети, стильний дизайн та новий рівень комфорту.</p>
+    <a href="#catalog" class="primary">Переглянути каталог →</a>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <h2 class="section-title">Популярні товари</h2>
+  <p class="subtitle">Технології, які змінюють повсякденність.</p>
+
+  <div class="tools">
+    <input id="search" placeholder="Пошук товару..." oninput="render()">
+    <select id="category" onchange="render()">
+      <option value="all">Усі категорії</option>
+      <option value="audio">Аудіо</option>
+      <option value="wear">Гаджети</option>
+      <option value="computer">Комп'ютери</option>
+    </select>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="section" id="about">
+  <h2 class="section-title">Майбутнє вже тут.</h2>
+  <p class="subtitle">NEXORA — демонстраційний концепт-магазин сучасної електроніки.</p>
+</section>
+
+<footer>
+  <div class="logo">NEX<span>ORA</span></div>
+  <p style="margin-top:12px">© 2026 NEXORA. Portfolio project by max-webcraft.</p>
+  <p style="margin-top:8px">Демонстраційний магазин. Реальні замовлення не приймаються.</p>
+</footer>
+
+<script>
+const items = [
+  {name:"Premium Headphones",price:3499,cat:"audio",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+  {name:"Smart Watch Pro",price:4299,cat:"wear",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+  {name:"Wireless Earbuds",price:2199,cat:"audio",img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600"},
+  {name:"Modern Laptop",price:24999,cat:"computer",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"},
+  {name:"Smartphone",price:18999,cat:"wear",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
+  {name:"Gaming Headset",price:2999,cat:"audio",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"}
+];
+
+let cart = [];
+
+function render() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const cat = document.getElementById("category").value;
+  const filtered = items.filter(p =>
+    p.name.toLowerCase().includes(query) &&
+    (cat === "all" || p.cat === cat)
+  );
+
+  document.getElementById("products").innerHTML =
+    filtered.map(p => `
+      <article class="product">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="info">
+          <h3>${p.name}</h3>
+          <p>Оригінальний дизайн. Сучасні технології.</p>
+          <div class="price">${p.price.toLocaleString("uk-UA")} ₴</div>
+          <button class="add" onclick="addCart('${p.name}')">
+            Додати до кошика
+          </button>
+        </div>
+      </article>
+    `).join("");
+}
+
+function addCart(name) {
+  cart.push(name);
+  document.getElementById("count").textContent = cart.length;
+}
+
+function showCart() {
+  if (!cart.length) {
+    alert("Ваш кошик поки порожній.");
+    return;
+  }
+  const total = cart.reduce((sum, name) =>
+    sum + items.find(p => p.name === name).price, 0);
+  alert("Ваш кошик:\n" + cart.join("\n") +
+    "\n\nРазом: " + total.toLocaleString("uk-UA") + " ₴");
+}
+
+render();
+</script>
+</body>
+</html>
