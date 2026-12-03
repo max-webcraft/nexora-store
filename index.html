@@ -231,6 +231,44 @@ function showCart() {
 }
 
 render();
+  
+<div id="cartModal" style="display:none; position:fixed; inset:0; background:#000c; z-index:20; padding:15px; overflow:auto;">
+  <div style="max-width:520px; margin:35px auto; background:#111722; border:1px solid #315b9c; border-radius:16px; padding:22px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2>Твій кошик</h2>
+      <button onclick="closeCart()" style="background:none;color:white;border:0;font-size:25px;">✕</button>
+    </div>
+    <div id="cartItems" style="margin-top:20px;"></div>
+    <h3 id="cartTotal" style="margin-top:20px;color:#64a0ff;">Разом: 0 ₴</h3>
+    <button class="primary" style="width:100%;" onclick="showCheckout()">Оформити замовлення</button>
+  </div>
+</div>
+
+<div id="checkoutModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:21;padding:15px;overflow:auto;">
+  <div style="max-width:520px;margin:25px auto;background:#111722;border:1px solid #315b9c;border-radius:16px;padding:22px;">
+    <h2>Оформлення замовлення</h2>
+    <form onsubmit="placeOrder(event)">
+      <input required id="customerName" placeholder="Твоє ім'я" style="width:100%;margin-top:15px;">
+      <input required type="tel" id="customerPhone" placeholder="Номер телефону" style="width:100%;margin-top:12px;">
+      <input required id="customerAddress" placeholder="Адреса доставки" style="width:100%;margin-top:12px;">
+      <select id="payment" style="width:100%;margin-top:12px;">
+        <option value="Післяплата">Післяплата</option>
+        <option value="Оплата карткою (демо)">Оплата карткою (демо)</option>
+      </select>
+      <button class="primary" type="submit" style="width:100%;">Підтвердити замовлення</button>
+    </form>
+    <button onclick="closeCheckout()" style="margin-top:12px;background:none;color:#aaa;border:0;">Назад до магазину</button>
+  </div>
+</div>
+
+<div id="successModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:22;padding:15px;">
+  <div style="max-width:420px;margin:100px auto;background:#111722;border:1px solid #315b9c;border-radius:16px;padding:25px;text-align:center;">
+    <h2 style="color:#64a0ff;">Замовлення оформлено!</h2>
+    <p id="orderMessage" style="margin:20px 0;color:#aaa;"></p>
+    <button class="primary" onclick="location.reload()">Повернутися до магазину</button>
+  </div>
+</div>
+
 </script>
 </body>
 </html>
